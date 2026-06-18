@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Bouquet for You</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f5efe6;
+
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 10;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope {
+            position: relative;
+            width: 200px;
+            height: 140px;
+            background-color: #e07a5f;
+
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 80px solid #c86b51;
+            transform-origin: top;
+            transition: transform 0.5s ease 0.3s;
+            z-index: 3;
+        }
+
+
+        .envelope::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 100px solid #d47257;
+            border-right: 100px solid #d47257;
+            border-top: 70px solid transparent;
+            border-bottom: 70px solid #d47257;
+            border-radius: 0 0 10px 10px;
+            z-index: 2;
+        }
+
+
+        .click-me {
+            position: absolute;
+            top: -40px;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+            color: #6b5b52;
+            font-weight: 600;
+            letter-spacing: 1px;
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open {
+            animation: fadeOut 1s forwards 1s;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: scale(0.5);
+                pointer-events: none;
+            }
+        }
+
+
+        .flower-container {
+            position: absolute;
+            width: 100vw;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .flower {
+            position: absolute;
+            opacity: 0;
+            transform: translate(0, 0) scale(0) rotate(0deg);
+            transition: all 3.5s cubic-bezier(0.1, 0.8, 0.2, 1);
+
+        }
+
+
+        .flower.bloom {
+            opacity: 0.95;
+            transform: translate(var(--x), var(--y)) scale(var(--size)) rotate(var(--rot));
+            animation: spinContinuous 30s linear infinite 3.5s;
+
+        }
+
+        @keyframes spinContinuous {
+            from {
+                transform: translate(var(--x), var(--y)) scale(var(--size)) rotate(var(--rot));
+            }
+
+            to {
+                transform: translate(var(--x), var(--y)) scale(var(--size)) rotate(calc(var(--rot) + 360deg));
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope()">
+        <div class="click-me">CLICK ME</div>
+        <div class="envelope"></div>
+    </div>
+
+    <div class="flower-container" id="flowerContainer"></div>
+
+    <script>
+
+        const flowerImages = [
+            'Bunga1.png',
+            'Bunga2.png',
+            'Bunga3.png',
+            'Bunga4.png',
+            'Bunga5.png',
+            'Bunga6.png',
+            'Bunga7.png',
+            'Bunga8.png',
+            'Bunga10.png',
+            'Bunga11.png',
+            'Bunga12.png',
+            'Bunga13.png',
+            'Bunga14.png',
+            'Bunga15.png',
+            'Bunga16.png',
+            'Bunga17.png',
+            'Bunga18.png',
+            'Bunga19.png',
+            'Bunga20.png',
+            'Bunga21.png',
+            'Bunga22.png',
+
+
+
+        ];
+
+        const container = document.getElementById('flowerContainer');
+        const envelope = document.getElementById('envelopeWrapper');
+
+
+        const totalFlowers = 280;
+
+        function createFlowers() {
+
+            const wWidth = window.innerWidth;
+            const wHeight = window.innerHeight;
+
+            for (let i = 0; i < totalFlowers; i++) {
+                const flower = document.createElement('div');
+                flower.classList.add('flower');
+
+                const randomImage = flowerImages[Math.floor(Math.random() * flowerImages.length)];
+
+
+                flower.innerHTML = `<img src="${randomImage}" style="width: 120px; height: auto; display: block;">`;
+
+
+                const x = (Math.random() - 0.5) * wWidth * 1.1;
+                const y = (Math.random() - 0.5) * wHeight * 1.1;
+
+
+                const size = (Math.random() * 1.1) + 0.5;
+                const initRotation = Math.random() * 360;
+
+
+                flower.style.setProperty('--x', `${x}px`);
+                flower.style.setProperty('--y', `${y}px`);
+                flower.style.setProperty('--size', size);
+                flower.style.setProperty('--rot', `${initRotation}deg`);
+
+
+                flower.style.transitionDelay = `${Math.random() * 1.5}s`;
+
+                container.appendChild(flower);
+            }
+        }
+
+        function openEnvelope() {
+            envelope.classList.add('open');
+            setTimeout(() => {
+                const flowers = document.querySelectorAll('.flower');
+                flowers.forEach(flower => {
+                    flower.classList.add('bloom');
+                });
+            }, 600);
+        }
+
+        window.onload = createFlowers;
+    </script>
+</body>
+
+</html>
